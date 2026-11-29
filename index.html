@@ -4135,14 +4135,14 @@
                 <button type="button" onclick="switchTab('camerarules')" id="tab-camerarules" class="btn-tab admin-manager-only">🎥 غرفة الكاميرات الحية</button>
 
                 <div class="nav-section-label">الذكاء والرقابة اللحظية</div>
-                <button type="button" onclick="switchTab('alerts')" id="tab-alerts" class="btn-tab admin-manager-only" style="color:#fca5a5;"><span class="btn-tab-inner">🚨 مركز الإنذار المبكر</span><span id="navBadgeAlerts" class="nav-live-badge badge-danger">0</span></button>
-                <button type="button" onclick="switchTab('coaching')" id="tab-coaching" class="btn-tab admin-manager-only"><span class="btn-tab-inner">⚡ التوجيه اللحظي الذكي</span><span id="navBadgeCoaching" class="nav-live-badge badge-amber">0</span></button>
+                <button type="button" onclick="switchTab('talentcenter')" id="tab-talentcenter" class="btn-tab admin-manager-only" style="color:#c4b5fd; background:linear-gradient(90deg, rgba(139,92,246,0.16), rgba(14,165,233,0.10)); border-color:rgba(139,92,246,0.35);"><span class="btn-tab-inner">🧠 مركز الذكاء الاستباقي ورعاية الكفاءات</span><span id="navBadgeTalentCenter" class="nav-live-badge badge-danger">0</span></button>
+
                 <button type="button" onclick="switchTab('compare')" id="tab-compare" class="btn-tab admin-manager-only">⚔️ مقارنة حية بين موظفين</button>
                 <button type="button" onclick="switchTab('rootcause')" id="tab-rootcause" class="btn-tab admin-manager-only">🔍 تحليل جذور الأخطاء</button>
 
                 <div class="nav-section-label">🧠 مختبر الذكاء المستقبلي</div>
                 <button type="button" onclick="switchTab('heatmap')" id="tab-heatmap" class="btn-tab admin-manager-only">🔥 الخريطة الحرارية وآلة الزمن</button>
-                <button type="button" onclick="switchTab('burnout')" id="tab-burnout" class="btn-tab admin-manager-only">🩺 رادار الاحتراق وتزاوج الكفاءات</button>
+
                 <button type="button" onclick="switchTab('simulator')" id="tab-simulator" class="btn-tab admin-manager-only">🎛️ محاكي القرارات (ماذا لو؟)</button>
                 <button type="button" onclick="openMorningHuddleModal()" id="tab-morninghuddle" class="btn-tab admin-manager-only" style="color:#fde047;">☀️ اجتماع الصباح في دقيقتين</button>
                 <button type="button" onclick="switchTab('constellation')" id="tab-constellation" class="btn-tab admin-manager-only">🌌 خريطة المجرة التفاعلية</button>
@@ -4743,39 +4743,6 @@
         </div>
 
         <!-- 🩺 10. رادار الاحتراق الوظيفي + محرك تزاوج الكفاءات (Burnout Radar & Buddy Matcher) -->
-        <div id="sec-burnout" class="card hidden">
-            <h3 style="color:#f43f5e; font-size:16px; margin-bottom:6px;">🩺 رادار الاحتراق الوظيفي وخطر الاستقالة (Burnout & Flight-Risk Radar)</h3>
-            <p style="color:var(--text-muted); font-size:11px; margin-bottom:15px;">يرصد النظام الموظفين الذين تراجع أداؤهم المفاجئ أو هبطت درجاتهم في الانضباط والتعامل مع الزملاء لحمايتهم من الإرهاق الوظيفي قبل فقدانهم.</p>
-            <table style="margin-bottom:25px;">
-                <thead>
-                    <tr>
-                        <th style="text-align:right;">الموظف والفرع</th>
-                        <th style="text-align:center;">الأداء الحالي</th>
-                        <th style="text-align:center;">مستوى خطر الإرهاق</th>
-                        <th style="text-align:right;">السبب المرصود والتوصية الوقائية</th>
-                        <th style="text-align:center;">تدخل فوري</th>
-                    </tr>
-                </thead>
-                <tbody id="burnoutRadarTableBody"></tbody>
-            </table>
-
-            <h3 style="color:#34d399; font-size:16px; margin-bottom:6px;">🤝 محرك تزاوج الكفاءات والتوجيه المتبادل (Smart Peer Buddy Matcher)</h3>
-            <p style="color:var(--text-muted); font-size:11px; margin-bottom:15px;">يربط النظام تلقائياً كل موظف لديه قصور في بند محدد بأقوى زميل له في نفس الفرع متفوق في نفس البند (5/5) لتطبيق توجيه عملي مجاني بين الزملاء.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="text-align:right;">الفرع</th>
-                        <th style="text-align:right;">الموظف المحتاج للدعم</th>
-                        <th style="text-align:center;">البند المطلوب تطويره</th>
-                        <th style="text-align:right;">المرشد المقترح من نفس الفرع (المتفوق 5/5)</th>
-                        <th style="text-align:center;">إرسال خطة الربط</th>
-                    </tr>
-                </thead>
-                <tbody id="buddyMatcherTableBody"></tbody>
-            </table>
-            
-        </div>
-
         <!-- 🎛️ 11. محاكي القرارات الاستراتيجية (What-If Decision Simulator) -->
         <div id="sec-simulator" class="card hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
@@ -5324,48 +5291,221 @@
                 <tbody id="cameraRulesTableBody"></tbody>
             </table>
         </div>
-        <!-- 🚨 الإنذار المبكر -->
-        <div id="sec-alerts" class="card hidden">
-            <h3 style="color:#ef4444; margin-bottom:8px; font-size:16px;">🚨 مركز الإنذار المبكر والتنبيهات العاجلة</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="text-align: right;">الفرع</th>
-                        <th style="text-align: right;">اسم الموظف</th>
-                        <th style="text-align: center;">النسبة الحالية</th>
-                        <th style="text-align: center;">حالة التذكرة والعدّاد</th>
-                        <th style="text-align: right;">الإجراء الفوري المقترح</th>
-                    </tr>
-                </thead>
-                <tbody id="alertsTableBody"></tbody>
-            </table>
-        </div>
-        <!-- ⚡ التوجيه اللحظي الذكي -->
-        <div id="sec-coaching" class="card hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <!-- 🧠 مركز الذكاء الاستباقي ورعاية الكفاءات: منظومة موحدة -->
+        <div id="sec-talentcenter" class="card hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
                 <div>
-                    <h3 style="color:#38bdf8; font-size:16px;">⚡ لوحة التوجيه اللحظي الذكي (Smart Micro-Coaching Dashboard)</h3>
-                    <p style="color:#94a3b8; margin-top:4px; font-size:11px;">يرصد النظام تلقائياً القصور وضعف الأداء في الـ KPIs، ويحدد (اسم الموظف، الوظيفة، القسم، الفرع) ويقترح الحل الذكي. اضغط على مربع (تم الحل) لتنشيط خط الشطب عند معالجة المشكلة.</p>
+                    <h2 style="font-size:19px;color:#c4b5fd;margin:0 0 5px;">🧠 مركز الذكاء الاستباقي ورعاية الكفاءات</h2>
+                    <p style="color:var(--text-muted);font-size:11px;margin:0;">منظومة موحدة لاكتشاف المخاطر، وتوجيه الأداء، والوقاية من الاحتراق، وتنمية الكفاءات.</p>
                 </div>
-                <div>
-                    <button type="button" onclick="renderSmartCoachingTable()" class="btn-action" style="background:#059669;">🔄 تحديث الرصد الذكي</button>
+                <span class="badge" style="background:rgba(139,92,246,.15);color:#c4b5fd;">People Intelligence &amp; Talent Development</span>
+            </div>
+            <div class="summary-cards-grid" style="margin-bottom:14px;">
+                <div class="stat-card"><div><h4>إنذارات نشطة</h4><div class="val" id="tcAlertsCount" style="color:#fb7185;">0</div></div><span style="font-size:22px;">🚨</span></div>
+                <div class="stat-card"><div><h4>حالات توجيه</h4><div class="val" id="tcCoachingCount" style="color:#38bdf8;">0</div></div><span style="font-size:22px;">⚡</span></div>
+                <div class="stat-card"><div><h4>حالات رادار الاحتراق</h4><div class="val" id="tcBurnoutCount" style="color:#fb7185;">0</div></div><span style="font-size:22px;">🩺</span></div>
+                <div class="stat-card"><div><h4>ترشيحات تزاوج الكفاءات</h4><div class="val" id="tcBuddyCount" style="color:#34d399;">0</div></div><span style="font-size:22px;">🤝</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px;background:var(--bg-main);border:1px solid var(--border-color);border-radius:10px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-tab active" id="tcTabAlerts" onclick="showTalentCenterPanel('alerts')">🚨 الإنذار المبكر</button>
+                    <button type="button" class="btn-tab" id="tcTabCoaching" onclick="showTalentCenterPanel('coaching')">⚡ التوجيه اللحظي</button>
+                    <button type="button" class="btn-tab" id="tcTabBurnout" onclick="showTalentCenterPanel('burnout')">🩺 رادار الاحتراق</button>
+                    <button type="button" class="btn-tab" id="tcTabBuddy" onclick="showTalentCenterPanel('buddy')">🤝 تزاوج الكفاءات</button>
+                    <button type="button" class="btn-tab" id="tcTabReport" onclick="showTalentCenterPanel('report')">📑 التقرير النهائي</button>
+                </div>
+                <button type="button" class="btn-action" onclick="refreshTalentCenterEngines()" style="background:#059669;">🔄 تحديث التحليل المتكامل</button>
+            </div>
+            <div id="tcEngineStatus" role="status" aria-live="polite" style="font-size:11px;color:#34d399;margin:0 0 12px;">🟢 الوحدات الأربع مرتبطة بقاعدة البيانات نفسها.</div>
+
+            <!-- 🚨 الإنذار المبكر -->
+            <div id="sec-alerts" class="talent-subpanel">
+                <h3 style="color:#ef4444;margin-bottom:8px;font-size:16px;">🚨 مركز الإنذار المبكر والتنبيهات العاجلة</h3>
+                <table>
+                    <thead><tr>
+                        <th style="text-align:right;">الفرع</th>
+                        <th style="text-align:right;">اسم الموظف</th>
+                        <th style="text-align:center;">النسبة الحالية</th>
+                        <th style="text-align:center;">حالة التذكرة والعدّاد</th>
+                        <th style="text-align:right;">الإجراء الفوري المقترح</th>
+                    </tr></thead>
+                    <tbody id="alertsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- ⚡ التوجيه اللحظي الذكي -->
+            <div id="sec-coaching" class="talent-subpanel hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h3 style="color:#38bdf8;font-size:16px;">⚡ لوحة التوجيه اللحظي الذكي (Smart Micro-Coaching Dashboard)</h3>
+                        <p style="color:#94a3b8;margin-top:4px;font-size:11px;">يرصد النظام تلقائياً القصور وضعف الأداء في الـ KPIs، ويحدد اسم الموظف والوظيفة والقسم والفرع ويقترح الحل الذكي. اضغط على مربع (تم الحل) لتنشيط خط الشطب عند معالجة المشكلة.</p>
+                    </div>
+                    <button type="button" onclick="renderSmartCoachingTable();updateTalentCenterMetrics();" class="btn-action" style="background:#059669;">🔄 تحديث الرصد الذكي</button>
+                </div>
+                <table>
+                    <thead><tr>
+                        <th style="width:50px;text-align:center;">تم الحل</th>
+                        <th style="text-align:right;">الفرع والإدارة</th>
+                        <th style="text-align:right;">اسم الموظف والوظيفة</th>
+                        <th style="text-align:right;">القسم</th>
+                        <th style="text-align:right;">القصور المرصد في الـ KPIs</th>
+                        <th style="text-align:right;">التوجيه أو الحل الذكي المقترح</th>
+                        <th style="text-align:center;">توثيق الجلسة وإعادة التقييم</th>
+                    </tr></thead>
+                    <tbody id="smartCoachingTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 🩺 رادار الاحتراق + 🤝 تزاوج الكفاءات -->
+            <div id="sec-burnout" class="talent-subpanel hidden">
+                <div id="tcBurnoutContent">
+                    <h3 style="color:#f43f5e;font-size:16px;margin-bottom:6px;">🩺 رادار الاحتراق الوظيفي وخطر الاستقالة (Burnout &amp; Flight-Risk Radar)</h3>
+                    <p style="color:var(--text-muted);font-size:11px;margin-bottom:15px;">يرصد النظام الموظفين الذين تراجع أداؤهم المفاجئ أو هبطت درجاتهم في الانضباط والتعامل مع الزملاء لحمايتهم من الإرهاق الوظيفي قبل فقدانهم.</p>
+                    <table style="margin-bottom:25px;">
+                        <thead><tr>
+                            <th style="text-align:right;">الموظف والفرع</th>
+                            <th style="text-align:center;">الأداء الحالي</th>
+                            <th style="text-align:center;">مستوى خطر الإرهاق</th>
+                            <th style="text-align:right;">السبب المرصود والتوصية الوقائية</th>
+                            <th style="text-align:center;">تدخل فوري</th>
+                        </tr></thead>
+                        <tbody id="burnoutRadarTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="tcBuddyContent" class="hidden">
+                    <h3 style="color:#34d399;font-size:16px;margin-bottom:6px;">🤝 محرك تزاوج الكفاءات والتوجيه المتبادل (Smart Peer Buddy Matcher)</h3>
+                    <p style="color:var(--text-muted);font-size:11px;margin-bottom:15px;">يربط النظام تلقائياً كل موظف لديه قصور في بند محدد بأقوى زميل له في نفس الفرع متفوق في نفس البند لتطبيق توجيه عملي بين الزملاء.</p>
+                    <table>
+                        <thead><tr>
+                            <th style="text-align:right;">الفرع</th>
+                            <th style="text-align:right;">الموظف المحتاج للدعم</th>
+                            <th style="text-align:center;">البند المطلوب تطويره</th>
+                            <th style="text-align:right;">المرشد المقترح من نفس الفرع</th>
+                            <th style="text-align:center;">إرسال خطة الربط</th>
+                        </tr></thead>
+                        <tbody id="buddyMatcherTableBody"></tbody>
+                    </table>
                 </div>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 50px; text-align: center;">تم الحل</th>
-                        <th style="text-align: right;">الفرع والإدارة</th>
-                        <th style="text-align: right;">اسم الموظف والوظيفة</th>
-                        <th style="text-align: right;">القسم</th>
-                        <th style="text-align: right;">القصور المرصد في الـ KPIs</th>
-                        <th style="text-align: right;">التوجيه أو الحل الذكي المقترح</th>
-                        <th style="text-align: center;">توثيق الجلسة وإعادة التقييم</th>
-                    </tr>
-                </thead>
-                <tbody id="smartCoachingTableBody"></tbody>
-            </table>
-        </div>
+
+            <!-- 📑 التقرير النهائي الموحد للمراكز الأربعة -->
+            <section id="tcUnifiedFinalReport" class="talent-subpanel hidden" style="margin-top:18px;padding:16px;border:1px solid rgba(56,189,248,.42);border-radius:14px;background:linear-gradient(135deg,rgba(15,23,42,.96),rgba(30,41,59,.82));">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                    <div><h3 style="margin:0;color:#7dd3fc;font-size:17px;">📑 التقرير النهائي المتكامل للموظفين</h3><p style="margin:5px 0 0;color:var(--text-muted);font-size:11px;">ملف موحد يجمع البيانات الوظيفية ونتائج الإنذار المبكر والتوجيه اللحظي ورادار الاحتراق وتزاوج الكفاءات.</p></div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                        <select id="tcReportBranchFilter" class="form-input" style="min-width:150px;max-width:210px;" aria-label="تصفية التقرير حسب الفرع" onchange="renderTalentUnifiedReport()"><option value="all">كل الفروع</option></select>
+                        <button type="button" class="btn-action" onclick="renderTalentUnifiedReport()" style="background:#0369a1;">🔄 تحديث التقرير</button>
+                        <button type="button" class="btn-action" onclick="exportTalentUnifiedReportCSV()" style="background:#047857;">📥 تصدير Excel</button>
+                        <button type="button" class="btn-action" onclick="printTalentUnifiedReport()" style="background:#7c3aed;">🖨️ طباعة التقرير</button>
+                    </div>
+                </div>
+                <div id="tcUnifiedReportSummary" class="summary-cards-grid" style="margin-bottom:12px;"></div>
+                <div style="overflow:auto;max-height:620px;border:1px solid rgba(148,163,184,.2);border-radius:10px;">
+                    <table id="tcUnifiedReportTable" style="min-width:1580px;width:100%;font-size:11px;">
+                        <thead><tr><th>كود الموظف</th><th>اسم الموظف</th><th>الفرع</th><th>الإدارة</th><th>القسم</th><th>الوظيفة</th><th>الأداء</th><th>الإنذار المبكر</th><th>التوجيه اللحظي</th><th>رادار الاحتراق</th><th>تزاوج الكفاءات</th><th>حالة المتابعة</th><th>الخلاصة والتوصية</th></tr></thead>
+                        <tbody id="tcUnifiedReportBody"><tr><td colspan="13" style="text-align:center;padding:18px;">اضغط تحديث التقرير لعرض النتائج.</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="tcUnifiedReportNote" style="font-size:10px;color:var(--text-muted);margin-top:8px;">ملاحظة: التقرير يعرض مؤشرات تحليلية مستخرجة من التقييمات الحالية، ولا يُعد تشخيصاً طبياً للاحتراق الوظيفي.</div>
+            </section>
+        </div> <!-- /sec-talentcenter -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         <!-- ⚔️ مقارنة حية -->
         <div id="sec-compare" class="card hidden">
             <h3 style="color:#38bdf8; margin-bottom:8px; font-size:16px;">⚔️ شاشة المقارنة الحية بين موظفين اثنين</h3>
@@ -6216,6 +6356,7 @@
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="allemp" checked> 👥 قاعدة بيانات الموظفين</label>
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="attendance" checked> 👆 شيت البصمة والحضور والانصراف</label>
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="camerarules" checked> 🎥 غرفة الكاميرات الحية</label>
+                        <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="talentcenter" checked> 🧠 مركز الذكاء الاستباقي ورعاية الكفاءات (يشمل الوحدات الأربع)</label>
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="alerts" checked> 🚨 مركز الإنذار المبكر</label>
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="coaching" checked> ⚡ التوجيه اللحظي الذكي</label>
                         <label class="checkbox-label"><input type="checkbox" name="allowedTabs" value="compare" checked> ⚔️ مقارنة حية بين موظفين</label>
@@ -7718,7 +7859,7 @@
             if (currentUser.role === 'Branch Manager' && currentUser.branch !== b.id) return;
             (dbData[b.id] || []).forEach((emp, empIdx) => {
                 if (!emp.history) emp.history = {};
-                let scores = emp.history[activeWeek] || new Array(metricNames.length).fill(3);
+                let scores = (emp.history && emp.history[activeWeek]) || new Array(metricNames.length).fill(3);
                 let adminDeptStr = emp.adminDept || (adminDepartmentsData[0] ? adminDepartmentsData[0].name : 'الإدارة العامة');
                 let deptStr = getDeptDisplayName(emp.dept);
                 let jobStr = emp.jobTitle || 'موظف';
@@ -7866,7 +8007,7 @@
         branchesData.forEach(b => {
             if (currentUser.role === 'Branch Manager' && currentUser.branch !== b.id) return;
             (dbData[b.id] || []).forEach(emp => {
-                let scores = emp.history[activeWeek] || new Array(metricNames.length).fill(3);
+                let scores = (emp.history && emp.history[activeWeek]) || new Array(metricNames.length).fill(3);
                 let pct = calculateWeightedEmployeePct(emp, scores, null);
                 let lowCount = 0;
                 metricNames.forEach((m, idx) => {
@@ -8619,7 +8760,7 @@
 
         branchesData.forEach(b => {
             (dbData[b.id] || []).forEach(emp => {
-                let scores = emp.history[activeWeek] || new Array(metricNames.length).fill(3);
+                let scores = (emp.history && emp.history[activeWeek]) || new Array(metricNames.length).fill(3);
                 let pct = calculateWeightedEmployeePct(emp, scores, null);
                 let lowCount = 0;
                 metricNames.forEach((m, idx) => {
@@ -8679,6 +8820,13 @@
     }
 
     function hasFeaturePermission(featureKey) {
+        if (featureKey === 'talentcenter') {
+            if (!currentUser) return false;
+            if (currentUser.role === 'Admin') return true;
+            if (Array.isArray(currentUser.allowedTabs)) return currentUser.allowedTabs.includes('talentcenter') || ['alerts','coaching','burnout'].some(k => currentUser.allowedTabs.includes(k));
+            if (currentUser.role === 'Employee') return false;
+            return true;
+        }
         if (!currentUser) return false;
         if (currentUser.role === 'Admin') return true;
         // إذا كان للمستخدم صلاحيات مخصصة محددة من المدير العام، نلتزم بها حرفياً 100%
@@ -8844,14 +8992,193 @@
         if (bd) bd.classList.remove('active');
     }
 
+
+    // 📑 التقرير النهائي الموحد: يجمع نتائج المحركات الأربعة دون تغيير منطقها الأصلي.
+    let tcUnifiedReportCache = [];
+    function tcReportEscape(value) {
+        return String(value == null || value === '' ? 'غير محدد' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function renderTalentUnifiedReport() {
+        const body = document.getElementById('tcUnifiedReportBody');
+        const summary = document.getElementById('tcUnifiedReportSummary');
+        const filter = document.getElementById('tcReportBranchFilter');
+        if (!body || !summary || !filter) return;
+        const allowedBranches = branchesData.filter(b => currentUser.role !== 'Branch Manager' || currentUser.branch === b.id);
+        const selected = filter.value || 'all';
+        const validValues = ['all', ...allowedBranches.map(b => String(b.id))];
+        if (!validValues.includes(selected)) filter.value = 'all';
+        if (filter.options.length !== allowedBranches.length + 1) {
+            filter.innerHTML = '<option value="all">كل الفروع</option>' + allowedBranches.map(b => `<option value="${tcReportEscape(b.id)}">${tcReportEscape(b.name)}</option>`).join('');
+            filter.value = validValues.includes(selected) ? selected : 'all';
+        }
+        const week = getCurrentWeekKey();
+        const rows = [];
+        allowedBranches.filter(b => filter.value === 'all' || String(b.id) === filter.value).forEach(branch => {
+            const emps = dbData[branch.id] || [];
+            emps.forEach(emp => {
+                const scores = emp.history?.[week] || new Array(metricNames.length).fill(3);
+                const pct = calculateWeightedEmployeePct(emp, scores, null);
+                const weak = [];
+                metricNames.forEach((metric, idx) => {
+                    if (isMetricApplicableForDept(metric, emp.dept) && (Number(scores[idx]) || 3) <= 2) weak.push({name:metric, score:Number(scores[idx]) || 3, idx});
+                });
+                const alert = pct <= 60 || weak.length >= 2;
+                const priorWeeks = Object.keys(emp.history || {}).filter(w => w !== week).sort().reverse();
+                const priorPct = priorWeeks.length ? calculateWeightedEmployeePct(emp, emp.history[priorWeeks[0]], null) : pct;
+                const drop = priorPct - pct;
+                const burnout = drop >= 10 || ((Number(scores[0]) || 3) <= 2 && (Number(scores[1]) || 3) <= 2) || (pct <= 60 && (Number(scores[0]) || 3) <= 2);
+                const buddyMatches = [];
+                weak.forEach(item => {
+                    let bestPeer = null, bestScore = 3;
+                    emps.forEach(peer => {
+                        const peerCode = String(peer.empCode || peer.code || '').trim();
+                        const employeeCode = String(emp.empCode || emp.code || '').trim();
+                        if (peer === emp || (peerCode && employeeCode && peerCode === employeeCode)) return;
+                        const peerScores = peer.history?.[week] || [];
+                        const peerScore = Number(peerScores[item.idx]) || 3;
+                        if (peerScore > bestScore) { bestScore = peerScore; bestPeer = peer; }
+                    });
+                    if (bestPeer) buddyMatches.push(`${item.name}: ${bestPeer.name} (${bestScore}/5)`);
+                });
+                const coachingText = weak.length ? weak.map(x => `${x.name} (${x.score}/5)`).join('، ') : 'لا توجد نقاط قصور نشطة';
+                const alertText = alert ? `نشط — ${pct}% / ${weak.length} نقاط قصور` : 'لا يوجد إنذار نشط';
+                const burnoutText = burnout ? `مؤشر يستلزم مراجعة — ${drop > 0 ? `تراجع ${Math.round(drop)}%` : 'مؤشرات ضغط/هبوط'}` : 'لا توجد إشارة حالية';
+                const buddyText = buddyMatches.length ? buddyMatches.join(' | ') : (weak.length ? 'لا يوجد مرشد مناسب بنفس الفرع' : 'لا توجد حاجة حالية');
+                const recommendation = alert || burnout ? 'مراجعة فردية عاجلة، والتحقق من ظروف العمل، ثم وضع خطة متابعة.' : weak.length ? 'تنفيذ جلسات توجيه ومتابعة التحسن أسبوعياً.' : pct >= 85 ? 'الحفاظ على الأداء وإتاحة فرصة لمشاركة الخبرة.' : 'متابعة الأداء في دورة التقييم القادمة.';
+                rows.push({code:String(emp.empCode || emp.code || '').trim(), name:emp.name || 'غير مسجل', branch:branch.name || branch.id, admin:emp.adminDept || emp.management || emp.administration || emp.admin || 'غير محدد', dept:getDeptDisplayName(emp.dept || emp.department || emp.section), job:emp.jobTitle || emp.position || emp.job || 'غير محدد', pct, alert:alertText, coaching:coachingText, burnout:burnoutText, buddy:buddyText, recommendation, actionStatus:(alert || burnout) ? 'تدخل ومراجعة مطلوبة' : weak.length ? 'توجيه ومتابعة' : 'متابعة دورية', alertFlag:alert, burnoutFlag:burnout, coachingFlag:weak.length>0, buddyFlag:buddyMatches.length>0});
+            });
+        });
+        tcUnifiedReportCache = rows;
+        const count = key => rows.filter(r => r[key]).length;
+        summary.innerHTML = [
+            ['إجمالي الموظفين',rows.length,'#38bdf8'],['إنذارات مبكرة',count('alertFlag'),'#fb7185'],['حالات توجيه',count('coachingFlag'),'#facc15'],['مؤشرات احتراق',count('burnoutFlag'),'#f97316'],['ترشيحات كفاءات',count('buddyFlag'),'#34d399']
+        ].map(([label,val,color])=>`<div class="stat-card"><div><h4>${label}</h4><div class="val" style="color:${color};">${val}</div></div></div>`).join('');
+        body.innerHTML = rows.length ? rows.map(r=>`<tr>
+            <td>${tcReportEscape(r.code)}</td><td style="font-weight:800;color:#7dd3fc;">${tcReportEscape(r.name)}</td><td>${tcReportEscape(r.branch)}</td><td>${tcReportEscape(r.admin)}</td><td>${tcReportEscape(r.dept)}</td><td>${tcReportEscape(r.job)}</td>
+            <td style="font-weight:800;color:${r.pct<=60?'#fb7185':r.pct>=85?'#34d399':'#38bdf8'};">${r.pct}%</td>
+            <td>${r.alertFlag?'<span class="badge b-red">🚨 ': '<span class="badge b-green">'}${tcReportEscape(r.alert)}</span></td>
+            <td>${r.coachingFlag?'<span class="badge b-yellow">⚡ ': '<span class="badge b-green">'}${tcReportEscape(r.coaching)}</span></td>
+            <td>${r.burnoutFlag?'<span class="badge b-red">🩺 ': '<span class="badge b-green">'}${tcReportEscape(r.burnout)}</span></td>
+            <td>${r.buddyFlag?'<span class="badge b-blue">🤝 ': '<span class="badge b-green">'}${tcReportEscape(r.buddy)}</span></td><td>${tcReportEscape(r.actionStatus)}</td><td style="min-width:230px;white-space:normal;">${tcReportEscape(r.recommendation)}</td></tr>`).join('') : '<tr><td colspan="13" style="text-align:center;padding:20px;">لا توجد بيانات موظفين ضمن نطاق الصلاحية أو الفرع المحدد.</td></tr>';
+        return rows.length;
+    }
+    function exportTalentUnifiedReportCSV() {
+        if (!tcUnifiedReportCache.length) renderTalentUnifiedReport();
+        if (!tcUnifiedReportCache.length) { showToast('لا توجد بيانات لتصديرها.', 'warn'); return; }
+        const headers = ['كود الموظف','اسم الموظف','الفرع','الإدارة','القسم','الوظيفة','الأداء %','الإنذار المبكر','التوجيه اللحظي','رادار الاحتراق','تزاوج الكفاءات','حالة المتابعة','الخلاصة والتوصية'];
+        const keys = ['code','name','branch','admin','dept','job','pct','alert','coaching','burnout','buddy','actionStatus','recommendation'];
+        const csv = '\uFEFF' + [headers,...tcUnifiedReportCache.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v ?? '').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+        const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`التقرير_المتكامل_للكفاءات_${getCurrentWeekKey().replace(/[^\w-]/g,'_')}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('تم تصدير التقرير المتكامل بنجاح.', 'success');
+    }
+    function printTalentUnifiedReport() {
+        if (!tcUnifiedReportCache.length) renderTalentUnifiedReport();
+        const table = document.getElementById('tcUnifiedReportTable'); if (!table) return;
+        const win = window.open('', '_blank'); if (!win) { showToast('اسمح بالنوافذ المنبثقة لطباعة التقرير.', 'warn'); return; }
+        win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>التقرير النهائي المتكامل</title><style>body{font-family:Tahoma,Arial;padding:18px;color:#111}h2{text-align:center}table{border-collapse:collapse;width:100%;font-size:10px}th,td{border:1px solid #777;padding:6px;text-align:right}th{background:#e5eef7} @media print{body{padding:0}}</style></head><body><h2>التقرير النهائي المتكامل للموظفين</h2><p>أسبوع التقييم: ${tcReportEscape(getCurrentWeekKey())}</p>${table.outerHTML}<p>هذا التقرير يعرض بيانات الموظف الإدارية ونتائج الإنذار المبكر والتوجيه اللحظي ورادار الاحتراق وتزاوج الكفاءات وحالة المتابعة. مؤشرات الاحتراق إدارية استرشادية وليست تشخيصاً طبياً.</p><script>window.onload=()=>window.print()<\/script></body></html>`); win.document.close();
+    }
+
+    function refreshTalentCenterEngines() {
+        const engines = [
+            ['الإنذار المبكر', renderAlertsTable],
+            ['التوجيه اللحظي', renderSmartCoachingTable],
+            ['رادار الاحتراق', renderBurnoutRadar],
+            ['تزاوج الكفاءات', renderBuddyMatcher]
+        ];
+        const failed = [];
+        engines.forEach(([label, runEngine]) => {
+            try { runEngine(); }
+            catch (error) {
+                console.error('Talent Center engine error [' + label + ']:', error);
+                failed.push(label);
+            }
+        });
+        updateTalentCenterMetrics();
+        try { renderTalentUnifiedReport(); } catch (reportError) { console.error('Unified talent report error:', reportError); }
+        const status = document.getElementById('tcEngineStatus');
+        if (status) {
+            status.textContent = failed.length
+                ? '⚠️ تم تحديث الوحدات المتاحة، وتعذر تحديث: ' + failed.join('، ') + '. راجع وحدة التحكم للتفاصيل.'
+                : '🟢 اكتمل التحليل المتزامن للوحدات الأربع من قاعدة بيانات الموظفين والتقييمات الحالية.';
+            status.style.color = failed.length ? '#fbbf24' : '#34d399';
+        }
+        return failed.length === 0;
+    }
+
+    function showTalentCenterPanel(panel) {
+        const validPanels = ['alerts', 'coaching', 'burnout', 'buddy', 'report'];
+        if (!validPanels.includes(panel)) panel = 'alerts';
+
+        // تحديث المحركات الأربعة والتقرير من مصدر البيانات نفسه قبل عرض أي تبويب.
+        refreshTalentCenterEngines();
+
+        const visiblePanel = panel === 'buddy' ? 'burnout' : panel;
+        ['alerts', 'coaching', 'burnout'].forEach(key => {
+            const el = document.getElementById('sec-' + key);
+            if (el) el.classList.toggle('hidden', key !== visiblePanel);
+        });
+        const buddyView = document.getElementById('tcBuddyContent');
+        if (buddyView) buddyView.classList.toggle('hidden', panel !== 'buddy');
+        const burnoutView = document.getElementById('tcBurnoutContent');
+        if (burnoutView) burnoutView.classList.toggle('hidden', panel !== 'burnout');
+        const reportView = document.getElementById('tcUnifiedFinalReport');
+        if (reportView) reportView.classList.toggle('hidden', panel !== 'report');
+        ['Alerts', 'Coaching', 'Burnout', 'Buddy', 'Report'].forEach(k => {
+            const button = document.getElementById('tcTab' + k);
+            if (button) button.classList.toggle('active', k.toLowerCase() === panel);
+        });
+        if (panel === 'report') renderTalentUnifiedReport();
+        updateTalentCenterMetrics();
+    }
+
+    function updateTalentCenterMetrics() {
+        const countRows = id => {
+            const el = document.getElementById(id);
+            if (!el) return 0;
+            return Array.from(el.querySelectorAll('tr')).filter(row => !row.querySelector('td[colspan]')).length;
+        };
+        const alerts = countRows('alertsTableBody');
+        const coaching = countRows('smartCoachingTableBody');
+        const burnout = countRows('burnoutRadarTableBody');
+        const buddy = countRows('buddyMatcherTableBody');
+        [
+            ['tcAlertsCount', alerts],
+            ['tcCoachingCount', coaching],
+            ['tcBurnoutCount', burnout],
+            ['tcBuddyCount', buddy],
+            ['navBadgeTalentCenter', alerts + coaching + burnout + buddy]
+        ].forEach(([id, value]) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = String(value);
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function switchTab(tab) {
+        const legacyTalentPanel = ['alerts','coaching','burnout'].includes(tab) ? tab : 'alerts';
+        const isTalentCenterRequest = tab === 'talentcenter' || ['alerts','coaching','burnout'].includes(tab);
+        if (isTalentCenterRequest) tab = 'talentcenter';
         closeMobileSidebar();
         if (!hasFeaturePermission(tab)) {
             showToast('عذراً، هذه الشاشة غير مضافة ضمن صلاحيات حسابك!', 'error');
             return;
         }
 
-        ['missioncontrol', 'kpicore', 'eval', 'allemp', 'attendance', 'camerarules', 'alerts', 'coaching', 'compare', 'rootcause', 'heatmap', 'askdata', 'roleplay', 'blastradius', 'workflows', 'mirror360', 'roijournal', 'burnout', 'simulator', 'constellation', 'timemachine', 'biaspulse', 'career', 'executivereport', 'devicelog', 'remotecontrol', 'auditlog', 'weeklyindividuals', 'leaderboard', 'charts', 'plan', 'users'].forEach(t => {
+        ['missioncontrol', 'kpicore', 'eval', 'allemp', 'attendance', 'camerarules', 'talentcenter', 'compare', 'rootcause', 'heatmap', 'askdata', 'roleplay', 'blastradius', 'workflows', 'mirror360', 'roijournal', 'simulator', 'constellation', 'timemachine', 'biaspulse', 'career', 'executivereport', 'devicelog', 'remotecontrol', 'auditlog', 'weeklyindividuals', 'leaderboard', 'charts', 'plan', 'users'].forEach(t => {
             let sec = document.getElementById(`sec-${t}`);
             let btn = document.getElementById(`tab-${t}`);
             if (sec) sec.classList.add('hidden');
@@ -8860,6 +9187,7 @@
         let _targetSecEl = document.getElementById(`sec-${tab}`); if (_targetSecEl) _targetSecEl.classList.remove('hidden');
         if (document.getElementById(`tab-${tab}`)) document.getElementById(`tab-${tab}`).classList.add('active');
 
+        if (tab === 'talentcenter') showTalentCenterPanel(legacyTalentPanel);
         if (tab === 'missioncontrol') renderMissionControl();
         if (tab === 'kpicore') renderKpiTelemetryCore();
         if (tab === 'roleplay') initRoleplayDropdowns();
@@ -8871,8 +9199,8 @@
         if (tab === 'allemp') renderAllEmployeesTable();
         if (tab === 'attendance') renderAttendanceTableV183();
         if (tab === 'camerarules') { renderCameraRulesTable(); renderLiveHudBadges(); }
-        if (tab === 'alerts') renderAlertsTable();
-        if (tab === 'coaching') renderSmartCoachingTable();
+
+
         if (tab === 'compare') initComparisonDropdowns();
         if (tab === 'rootcause') renderRootCauseTable();
         if (tab === 'career') renderCareerTable();
@@ -8884,7 +9212,7 @@
         if (tab === 'charts') renderEmployeePerformanceChart();
         if (tab === 'plan') renderPlanTable();
         if (tab === 'heatmap') renderThermalHeatmap();
-        if (tab === 'burnout') { renderBurnoutRadar(); renderBuddyMatcher(); }
+
         if (tab === 'simulator') renderWhatIfSimulator();
         if (tab === 'constellation') renderConstellationMap();
         if (tab === 'timemachine') initTimeMachineView();
@@ -10182,8 +10510,8 @@
             { id: 'eval', title: '📊 شيت التقييم الأسبوعي' },
             { id: 'allemp', title: '👥 قاعدة بيانات الموظفين' },
             { id: 'camerarules', title: '🎥 غرفة الكاميرات الحية' },
-            { id: 'alerts', title: '🚨 مركز الإنذار المبكر' },
-            { id: 'coaching', title: '⚡ التوجيه اللحظي الذكي' },
+            { id: 'talentcenter', title: '🧠 مركز الذكاء الاستباقي ورعاية الكفاءات' },
+
             { id: 'compare', title: '⚔️ مقارنة حية بين موظفين' },
             { id: 'rootcause', title: '🔍 تحليل جذور الأخطاء' },
             { id: 'career', title: '🌱 النمو الوظيفي' },
@@ -10193,7 +10521,7 @@
             { id: 'plan', title: '📋 خطة العمل التشغيلية' },
             { id: 'auditlog', title: '🛡️ سجل التعديلات والرقابة' },
             { id: 'heatmap', title: '🔥 الخريطة الحرارية للأداء' },
-            { id: 'burnout', title: '🩺 رادار الاحتراق وتزاوج الكفاءات' },
+
             { id: 'simulator', title: '🎛️ محاكي القرارات (ماذا لو؟)' },
             { id: 'constellation', title: '🌌 خريطة المجرة التفاعلية' },
             { id: 'timemachine', title: '⏳ آلة الزمن والتوقع الشهري' },
@@ -10864,7 +11192,7 @@
         if (cmd.includes('إنذار') || cmd.includes('انذار')) switchTab('alerts');
         else if (cmd.includes('تقييم') || cmd.includes('شيت')) switchTab('eval');
         else if (cmd.includes('حرار') || cmd.includes('خريط')) switchTab('heatmap');
-        else if (cmd.includes('احتراق') || cmd.includes('كفاء')) switchTab('burnout');
+        else if (cmd.includes('احتراق') || cmd.includes('كفاء') || cmd.includes('إنذار') || cmd.includes('توجيه')) switchTab('talentcenter');
         else if (cmd.includes('محاكي') || cmd.includes('ماذا لو')) switchTab('simulator');
         else if (cmd.includes('مجر') || cmd.includes('كواكب')) switchTab('constellation');
         else if (cmd.includes('زمن') || cmd.includes('توقع')) switchTab('timemachine');
@@ -13933,7 +14261,7 @@
         branchesData.forEach(b => {
             if (currentUser.role === 'Branch Manager' && currentUser.branch !== b.id) return;
             (dbData[b.id] || []).forEach(emp => {
-                let scores = emp.history[activeWeek] || new Array(metricNames.length).fill(3);
+                let scores = (emp.history && emp.history[activeWeek]) || new Array(metricNames.length).fill(3);
                 let pct = calculateWeightedEmployeePct(emp, scores, null);
                 let lowCount = 0;
                 metricNames.forEach((m, idx) => {
@@ -14004,7 +14332,7 @@
             if (currentUser.role === 'Branch Manager' && currentUser.branch !== b.id) return;
             (dbData[b.id] || []).forEach(emp => {
                 if (!emp.history) emp.history = {};
-                let scores = emp.history[activeWeek] || new Array(metricNames.length).fill(3);
+                let scores = (emp.history && emp.history[activeWeek]) || new Array(metricNames.length).fill(3);
                 let adminDeptStr = emp.adminDept || (adminDepartmentsData[0] ? adminDepartmentsData[0].name : 'الإدارة العامة');
                 let deptStr = getDeptDisplayName(emp.dept);
                 let jobStr = emp.jobTitle || 'موظف';
