@@ -6809,7 +6809,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">الرقم السري (يمكن للمستخدم تغييره لاحقاً من حسابه)</label>
-                    <input type="password" id="usrPassword" required class="form-input" placeholder="اكتب الرقم السري مثل: 123456">
+                    <input type="password" id="usrPassword" required class="form-input" placeholder="اكتب الرقم السري (8 على الأقل)">
                 </div>
                 <div class="form-group">
                     <label class="form-label">الدور وصلاحية الدخول (اختر من القائمة المنسدلة أو اكتب دوراً جديداً بالأسفل ليضاف للقائمة)</label>
@@ -7309,6 +7309,18 @@
         </div>
     </div>
 
+<script>
+/* v76 scheduler: merge same-delay timers, pause while tab hidden, isolate errors. Nothing removed. */
+(function(){var realSet=window.setInterval.bind(window),realClear=window.clearInterval.bind(window);
+var groups={},byId={},nextId=900000;
+window.setInterval=function(fn,delay){var args=[].slice.call(arguments,2);
+if(typeof fn!=='function'||!(delay>=700)){var rid=realSet(function(){if(document.hidden&&delay<60000)return;try{fn.apply(null,args);}catch(e){console.warn(e);}},delay);return rid;}
+var id=++nextId;var entry={id:id,fn:fn,args:args,delay:delay};byId[id]=entry;
+if(!groups[delay]){groups[delay]={entries:[],real:realSet(function(){if(document.hidden&&delay<60000)return;groups[delay].entries.slice().forEach(function(en){try{en.fn.apply(null,en.args);}catch(e){console.warn(e);}});},delay)};}
+groups[delay].entries.push(entry);return id;};
+window.clearInterval=function(id){var en=byId[id];if(!en){return realClear(id);}delete byId[id];var g=groups[en.delay];if(g){g.entries=g.entries.filter(function(x){return x.id!==id;});if(!g.entries.length){realClear(g.real);delete groups[en.delay];}}};
+})();
+</script>
 <script>
     let metricNames = ["الالتزام بالمواعيد", "التعامل مع الزملاء", "المبادرة والتطوير", "خدمة العملاء واللباقة", "تقييم الجودة", "المظهر والسلوك المهني", "الأداء والإنتاجية"];
     try {
@@ -20295,7 +20307,7 @@ let _doneCells=Object.keys(emp.evalDoneV32[activeWeek]||{}).length; if(_doneCell
         } catch(e) {}
     }
 
-    function initFirebaseLiveSyncV165() {
+function initFirebaseLiveSyncV165() { if (window.FIREBASE_LIVE_SYNC_ENABLED_V75 !== true) { try{updateFirebaseStatusBadgeV165(false);}catch(e){} return; } /* v75: off until Firebase Auth is ready */
         if (typeof firebase === 'undefined') {
             updateFirebaseStatusBadgeV165(false);
             return;
@@ -26597,12 +26609,12 @@ setInterval(ensure,1500);setTimeout(ensure,600);
 (function(){
 try{localStorage.removeItem('unique_journey_gemini_api_key_v1');localStorage.removeItem('unique_journey_gemini_key_v1');}catch(e){}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)));}
+function b64(buf){var u=new Uint8Array(buf),out='',CH=32768;for(var i=0;i<u.length;i+=CH){out+=String.fromCharCode.apply(null,u.subarray(i,i+CH));}return btoa(out);} /* v73 chunked */
 function unb64(s){var bin=atob(s);var a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
 async function derive(pass,salt,usage){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits','deriveKey']);if(usage==='key')return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},km,256);}
 window.hashPassV195=async function(pass){var salt=crypto.getRandomValues(new Uint8Array(16));var bits=await derive(String(pass),salt,'bits');return 'pbkdf2$310000$'+b64(salt)+'$'+b64(bits);};
 window.verifyPassV195=async function(pass,stored){stored=String(stored||'');pass=String(pass);try{if(stored.startsWith('pbkdf2$')){var p=stored.split('$');var bits=await derive(pass,unb64(p[2]),'bits');return b64(bits)===p[3];}if(stored.startsWith('sha256$')){var q=stored.split('$');var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(q[1]+':'+pass));var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===q[2];}}catch(e){return false;}return stored.trim()===pass;};
-window.exportEncryptedBackupV44=async function(){var pass=prompt('اكتب باسوورد تشفير النسخة الاحتياطية (8 على الأقل) واحفظه عندك:');if(!pass||pass.length<8){alert('الباسوورد قصير، اتلغى التصدير.');return;}var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('unique_journey')===0)data[k]=localStorage.getItem(k);}var salt=crypto.getRandomValues(new Uint8Array(16));var iv=crypto.getRandomValues(new Uint8Array(12));var key=await derive(pass,salt,'key');var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(data)));var blob=new Blob([JSON.stringify({v:44,salt:b64(salt),iv:b64(iv),data:b64(ct)})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-encrypted-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+window.exportEncryptedBackupV44=async function(){try{var pass=prompt('اكتب باسوورد تشفير النسخة الاحتياطية (8 على الأقل) واحفظه عندك:');if(!pass||pass.length<8){alert('الباسوورد قصير، اتلغى التصدير.');return;}var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('unique_journey')===0)data[k]=localStorage.getItem(k);}var salt=crypto.getRandomValues(new Uint8Array(16));var iv=crypto.getRandomValues(new Uint8Array(12));var key=await derive(pass,salt,'key');var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(data)));var blob=new Blob([JSON.stringify({v:44,salt:b64(salt),iv:b64(iv),data:b64(ct)})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-encrypted-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);localStorage.setItem('unique_journey_last_backup_v76',String(Date.now()));var _br=document.getElementById('backupReminderV76');if(_br)_br.remove();alert('✅ نزلت النسخة المشفرة في فولدر التنزيلات Downloads باسم: '+a.download);}catch(e){alert('❌ النسخة منزلتش: '+(e&&e.message?e.message:e));}};
 window.importEncryptedBackupV44=function(){var inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=async function(){try{var o=JSON.parse(r.result);var pass=prompt('اكتب باسوورد فك تشفير النسخة:');if(!pass)return;var key=await derive(pass,unb64(o.salt),'key');var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.data));var data=JSON.parse(new TextDecoder().decode(pt));if(!confirm('هيتم استبدال البيانات الحالية بالنسخة دي. متأكد؟'))return;Object.keys(data).forEach(function(k){if(k.indexOf('unique_journey')===0)localStorage.setItem(k,data[k]);});alert('✅ اترجعت النسخة. الصفحة هتتحدث.');location.reload();}catch(e){alert('❌ الباسوورد غلط أو الملف تالف.');}};r.readAsText(f);};inp.click();};
 function inject(){if(document.getElementById('backupBoxV44'))return;var d=document.createElement('div');d.id='backupBoxV44';d.style.cssText='position:fixed;bottom:12px;left:12px;z-index:99998;display:flex;gap:6px;';d.innerHTML='<button type="button" onclick="exportEncryptedBackupV44()" style="background:#064e3b;color:#d1fae5;border:1px solid #10b981;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;">🔐 نسخة احتياطية مشفرة</button><button type="button" onclick="importEncryptedBackupV44()" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;">استرجاع نسخة</button>';document.body.appendChild(d);}
 /* v45: floating backup buttons removed, sidebar pair only */
@@ -27400,6 +27412,47 @@ if(changed){if(typeof window.decSaveState==='function')window.decSaveState();
 var sec=document.getElementById('sec-december_attendance');
 /* v72: no periodic rerender, table stays still */}}catch(e){}}
 setInterval(sync,2500);document.addEventListener('DOMContentLoaded',function(){setTimeout(sync,1000);});
+})();
+</script>
+<script>
+/* v74 audit fixes: login lockout, storage quota warning, error surfacing, noopener */
+(function(){
+var origSet=Storage.prototype.setItem,quotaWarned=false;
+Storage.prototype.setItem=function(k,v){try{return origSet.call(this,k,v);}catch(e){if(!quotaWarned){quotaWarned=true;alert('⚠️ مساحة حفظ المتصفح امتلأت، آخر تعديل ممكن ما يكونش اتحفظ. اعمل نسخة احتياطية مشفرة وامسح بيانات قديمة أو كلمني.');}throw e;}};
+var errShown=0;
+function showErr(m){if(errShown>=3)return;errShown++;try{if(typeof showToast==='function')showToast('⚠️ حصل خطأ: '+String(m).slice(0,120),'error');}catch(e){}}
+window.addEventListener('error',function(e){showErr(e.message||'خطأ غير معروف');});
+window.addEventListener('unhandledrejection',function(e){showErr((e.reason&&e.reason.message)||e.reason||'خطأ غير معروف');});
+function fixLinks(){document.querySelectorAll('a[target="_blank"]').forEach(function(a){if(!a.rel)a.rel='noopener noreferrer';});}
+document.addEventListener('DOMContentLoaded',fixLinks);setInterval(fixLinks,10000);
+var fails=Number(sessionStorage.getItem('loginFailsV74')||0),lockUntil=Number(sessionStorage.getItem('loginLockV74')||0);
+function hookLogin(){if(typeof window.handleLogin!=='function'||window.handleLogin.__v74)return;var orig=window.handleLogin;
+var wrapped=async function(e){if(Date.now()<lockUntil){e.preventDefault();alert('🔒 محاولات غلط كتير. استنى '+Math.ceil((lockUntil-Date.now())/1000)+' ثانية وحاول تاني.');return;}
+var before=(typeof currentUser!=='undefined')?currentUser:null;var r=await orig.apply(this,arguments);
+var after=(typeof currentUser!=='undefined')?currentUser:null;
+if(after&&after!==before){fails=0;sessionStorage.removeItem('loginFailsV74');}
+else{var err=document.getElementById('loginError');if(err&&err.style.display!=='none'&&err.textContent){fails++;sessionStorage.setItem('loginFailsV74',String(fails));if(fails>=5){lockUntil=Date.now()+60000;sessionStorage.setItem('loginLockV74',String(lockUntil));fails=0;sessionStorage.setItem('loginFailsV74','0');alert('🔒 5 محاولات غلط، الدخول مقفول دقيقة.');}}}
+return r;};wrapped.__v74=true;window.handleLogin=wrapped;}
+document.addEventListener('DOMContentLoaded',hookLogin);setInterval(hookLogin,3000);
+})();
+</script>
+<script>
+/* v76 backup reminder: weekly, non-blocking */
+(function(){var KEY='unique_journey_last_backup_v76';
+function check(){try{if(!document.body||document.getElementById('backupReminderV76'))return;
+var last=Number(localStorage.getItem(KEY)||0);var days=last?Math.floor((Date.now()-last)/86400000):null;
+if(last&&days<7)return;if(!localStorage.getItem('unique_journey_users_v20'))return;
+var d=document.createElement('div');d.id='backupReminderV76';
+d.style.cssText='position:fixed;bottom:14px;right:14px;z-index:99997;background:#451a03;color:#fde68a;border:1px solid #f59e0b;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.45);';
+d.innerHTML='<div style="margin-bottom:8px;">💾 '+(last?('آخر نسخة احتياطية من '+days+' يوم.'):'لسه ما عملتش نسخة احتياطية مشفرة.')+' بياناتك في الجهاز ده بس.</div>';
+var b=document.createElement('button');b.type='button';b.textContent='🔐 اعمل نسخة دلوقتي';
+b.style.cssText='background:#b45309;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer;margin-left:6px;';
+b.onclick=function(){if(typeof window.exportEncryptedBackupV44==='function')window.exportEncryptedBackupV44();};
+var x=document.createElement('button');x.type='button';x.textContent='بعدين';
+x.style.cssText='background:transparent;color:#fde68a;border:1px solid #f59e0b;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer;';
+x.onclick=function(){d.remove();sessionStorage.setItem('backupReminderSnoozeV76','1');};
+d.appendChild(b);d.appendChild(x);document.body.appendChild(d);}catch(e){}}
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!sessionStorage.getItem('backupReminderSnoozeV76'))check();},4000);});
 })();
 </script>
 </body>
